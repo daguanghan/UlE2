@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve | Invite Approval</title>
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5f6b7b;
+      --accent: #1f7a6c;
+      --stroke: #e5e7eb;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .container {
+      width: min(1100px, 94vw);
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+    input {
+      width: 100%;
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--stroke);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .note { font-size: 13px; color: var(--muted); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Invite Approval</h1>
+    <div class="card">
+      <input id="admin-token" type="password" placeholder="Admin Token" />
+      <div class="toolbar">
+        <span>Code Selection:</span>
+        <label><input type="radio" name="mode" value="sequential" checked> Sequential</label>
+        <label><input type="radio" name="mode" value="random"> Random</label>
+      </div>
+      <button class="btn" id="load-pending">Load Pending</button>
+      <div class="note" id="admin-status">Admin Token is the ADMIN_ACCESS_TOKEN from .env file.</div>
+    </div>
+    <div class="card" style="margin-top: 20px;">
+      <table id="pending-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Organization</th>
+            <th>Note</th>
+            <th>Time</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const tokenInput = document.getElementById("admin-token");
+    const statusEl = document.getElementById("admin-status");
+    const tableBody = document.querySelector("#pending-table tbody");
+
+    document.getElementById("load-pending").addEventListener("click", async () => {
+      const token = tokenInput.value.trim();
+      if (!token) {
+        statusEl.textContent = "Please enter admin token.";
+        return;
+      }
+      statusEl.textContent = "Loading...";
+      try {
+        const resp = await fetch("/v1/invites/admin/pending", {
+          headers: { "X-Admin-Token": token }
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          statusEl.textContent = data.detail || "Failed to load";
+          return;
+        }
+        const items = data.requests || [];
+        if (!items.length) {
+          statusEl.textContent = "No pending requests.";
+          tableBody.innerHTML = "";
+          return;
+        }
+        statusEl.textContent = `${items.length} pending request(s)`;
+        tableBody.innerHTML = items.map(item => `
+          <tr data-id="${item.id}">
+            <td>${item.email}</td>
+            <td>${item.name || '-'}</td>
+            <td>${item.organization || '-'}</td>
+            <td>${item.note || '-'}</td>
+            <td>${new Date(item.created_at).toLocaleString()}</td>
+            <td>
+              <button class="btn btn-ghost approve">Approve</button>
+              <button class="btn btn-ghost reject">Reject</button>
+            </td>
+          </tr>
+        `).join('');
+        document.querySelectorAll('.approve').forEach(btn => btn.addEventListener('click', handleApprove));
+        document.querySelectorAll('.reject').forEach(btn => btn.addEventListener('click', handleReject));
+      } catch (err) {
+        statusEl.textContent = "Network error";
+      }
+    });
+
+    async function handleApprove(e) {
+      const row = e.target.closest('tr');
+      const id = row.dataset.id;
+      const token = tokenInput.value.trim();
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      statusEl.textContent = "Processing...";
+      try {
+        const resp = await fetch(`/v1/invites/admin/approve/${id}?mode=${mode}`, {
+          method: "POST",
+          headers: { "X-Admin-Token": token }
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          statusEl.textContent = data.detail || "Action failed";
+          return;
+        }
+        const inviteCode = data.invite_code;
+        await navigator.clipboard.writeText(inviteCode);
+        statusEl.textContent = `Invite code: ${inviteCode} (copied)`;
+        row.remove();
+      } catch (err) {
+        statusEl.textContent = "Network error";
+      }
+    }
+
+    async function handleReject(e) {
+      const row = e.target.closest('tr');
+      const id = row.dataset.id;
+      const token = tokenInput.value.trim();
+      statusEl.textContent = "Processing...";
+      try {
+        const resp = await fetch(`/v1/invites/admin/reject/${id}`, {
+          method: "POST",
+          headers: { "X-Admin-Token": token }
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          statusEl.textContent = data.detail || "Action failed";
+          return;
+        }
+        statusEl.textContent = "Updated.";
+        row.remove();
+      } catch (err) {
+        statusEl.textContent = "Network error";
+      }
+    }
+  </script>
+</body>
+</html>

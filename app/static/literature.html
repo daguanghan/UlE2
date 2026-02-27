@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve | Literature Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5f6b7b;
+      --accent: #1f7a6c;
+      --stroke: #e5e7eb;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --font-display: "Space Grotesk", "Inter", sans-serif;
+      --font-body: "Inter", "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 15px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1100px, 94vw);
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: #f9faf7;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .back { color: var(--muted); font-size: 14px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 20px 0 10px;
+      align-items: start;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      color: var(--muted);
+      background: #fff;
+      font-family: var(--font-display);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 34px);
+      margin: 10px 0;
+    }
+    p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+    label { font-size: 14px; color: var(--muted); }
+    textarea {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      font-family: var(--font-body);
+      font-size: 15px;
+      min-height: 90px;
+      resize: vertical;
+    }
+    .custom-size {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+    }
+    .custom-size input {
+      width: 100%;
+      min-width: 90px;
+      padding: 10px 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      color: var(--ink);
+    }
+    .custom-size.active {
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(31, 122, 108, 0.18);
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:disabled,
+    .btn-ghost.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .note { font-size: 13px; color: var(--muted); }
+    .section { padding: 6px 0 24px; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    .preview {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      table-layout: fixed;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--stroke);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    th:nth-child(1) { width: 40%; }
+    th:nth-child(2) { width: 10%; }
+    th:nth-child(3) { width: 16%; }
+    th:nth-child(4) { width: 10%; }
+    th:nth-child(5) { width: 12%; }
+    th:nth-child(6) { width: 12%; }
+    .link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .toggle {
+      position: relative;
+      display: block;
+    }
+    .toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toggle span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .toggle input:checked + span {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(31, 122, 108, 0.18);
+    }
+    .toggle input:disabled + span {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .divider {
+      height: 1px;
+      background: var(--stroke);
+      margin: 6px 0;
+    }
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+    .history-item {
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .history-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(31, 122, 108, 0.12);
+    }
+    .history-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .history-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      padding: 20px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">UltraEvolve</div>
+      <a class="back" href="/">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">01 Literature Discovery</span>
+        <h1>Literature Discovery & Extraction</h1>
+        <p>Hybrid Search + Crawl retrieval. Primarily English-language literature from major international databases.</p>
+      </div>
+      <div class="card">
+        <label>Research Question / Keywords</label>
+        <textarea id="lit-query" placeholder="digital twins in civil engineering"></textarea>
+        <label>Custom Sites (comma/space separated)</label>
+        <textarea id="lit-custom-sites" placeholder="arxiv.org, https://example.com/papers" style="min-height: 56px;"></textarea>
+
+        <label>Search Mode</label>
+        <div class="toggle-grid" id="lit-mode">
+          <label class="toggle">
+            <input id="lit-mode-crawl" type="checkbox" checked />
+            <span>CRAWL</span>
+          </label>
+          <label class="toggle">
+            <input id="lit-mode-search" type="checkbox" checked />
+            <span>SEARCH</span>
+          </label>
+        </div>
+        <div class="note" id="lit-mode-note"></div>
+
+        <div class="divider"></div>
+
+        <label>Advanced Settings</label>
+        <div class="toggle-grid" id="lit-options">
+          <label class="toggle">
+            <input id="lit-fuzzy" type="checkbox" checked />
+            <span>Fuzzy Search</span>
+          </label>
+          <label class="toggle">
+            <input id="lit-translate" type="checkbox" checked />
+            <span>Auto Translate</span>
+          </label>
+        </div>
+
+        <label>Result Count</label>
+        <div class="toggle-grid" id="lit-size">
+          <label class="toggle">
+            <input type="radio" name="lit-size" value="10" checked />
+            <span>10 papers</span>
+          </label>
+          <label class="toggle">
+            <input type="radio" name="lit-size" value="25" />
+            <span>25 papers</span>
+          </label>
+          <div class="custom-size" id="lit-size-custom-box">
+            <input id="lit-size-custom" type="number" min="1" step="1" value="100" placeholder="Custom count" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <label>International Databases</label>
+        <div class="toggle-grid" id="lit-sources-global">
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="openalex" data-crawl="true" checked />
+            <span>OpenAlex</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="semanticscholar" data-crawl="true" checked />
+            <span>Semantic Scholar</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="arxiv" data-crawl="true" checked />
+            <span>arXiv</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="scholar" data-crawl="false" />
+            <span>Google Scholar (Search)</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="wos" data-crawl="false" />
+            <span>Web of Science (Search)</span>
+          </label>
+        </div>
+
+        <label>Chinese Databases</label>
+        <div class="toggle-grid" id="lit-sources-cn">
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="cnki" data-crawl="false" />
+            <span>CNKI</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="wanfang" data-crawl="false" />
+            <span>Wanfang</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="cqvip" data-crawl="false" />
+            <span>CQVIP</span>
+          </label>
+          <label class="toggle source-toggle">
+            <input type="checkbox" value="zhihu" data-crawl="true" />
+            <span>Zhihu</span>
+          </label>
+        </div>
+
+        <button class="btn" id="lit-submit" type="button">Start Search</button>
+        <div class="note" id="lit-status">Ready to search.</div>
+        <div class="actions">
+          <button class="btn-ghost" data-export="md">Export Markdown</button>
+          <button class="btn-ghost" data-export="doc">Export Word</button>
+          <button class="btn-ghost" data-export="pdf">Export PDF</button>
+          <button class="btn-ghost" data-export="jsonl">Export AI (JSONL)</button>
+          <button class="btn-ghost" data-export="bib">Export BibTeX</button>
+          <button class="btn-ghost" data-export="ris">Export RIS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Results Preview</h2>
+      <div class="card">
+        <div class="section-title">Synthesis Summary</div>
+        <div id="lit-answer" class="preview">AI-generated synthesis with citations will appear here.</div>
+        <div id="lit-errors" class="note"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Source List</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Ref</th>
+              <th>Journal/Conference</th>
+              <th>Year</th>
+              <th>Source</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="lit-sources-table"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="section-title">Search History</div>
+        <div class="history-list" id="lit-history">No history yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>UltraEvolve 2025</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const queryInput = document.getElementById("lit-query");
+    const customSitesInput = document.getElementById("lit-custom-sites");
+    const crawlInput = document.getElementById("lit-mode-crawl");
+    const searchInput = document.getElementById("lit-mode-search");
+    const fuzzyInput = document.getElementById("lit-fuzzy");
+    const translateInput = document.getElementById("lit-translate");
+    const modeNote = document.getElementById("lit-mode-note");
+    const sizeCustomInput = document.getElementById("lit-size-custom");
+    const sizeCustomBox = document.getElementById("lit-size-custom-box");
+    const submitBtn = document.getElementById("lit-submit");
+    const statusEl = document.getElementById("lit-status");
+    const answerEl = document.getElementById("lit-answer");
+    const errorsEl = document.getElementById("lit-errors");
+    const sourcesTable = document.getElementById("lit-sources-table");
+    const historyBox = document.getElementById("lit-history");
+    const sourceInputs = Array.from(document.querySelectorAll(".source-toggle input"));
+    const sizeInputs = Array.from(document.querySelectorAll("input[name='lit-size']"));
+    const exportButtons = Array.from(document.querySelectorAll("[data-export]"));
+    let customActive = false;
+    let supabaseClient = null;
+    let authToken = "";
+    let locked = true;
+
+    const HISTORY_KEY = "ue.literature.history";
+    const HISTORY_LIMIT = 12;
+
+    function parseCustomSites(value) {
+      if (!value) return [];
+      return value.split(/[\s,;|]+/).map((item) => item.trim()).filter(Boolean);
+    }
+
+    function getSelectedSources() {
+      return sourceInputs.filter((input) => input.checked).map((input) => input.value);
+    }
+
+    function getSize() {
+      if (customActive) {
+        const raw = parseInt(sizeCustomInput.value, 10);
+        if (Number.isFinite(raw) && raw > 0) {
+          return String(raw);
+        }
+        return "100";
+      }
+      const picked = sizeInputs.find((input) => input.checked);
+      return picked ? picked.value : "10";
+    }
+
+    function setLockedState(isLocked) {
+      locked = isLocked;
+      submitBtn.disabled = isLocked;
+      exportButtons.forEach((btn) => {
+        btn.disabled = isLocked;
+        btn.classList.toggle("disabled", isLocked);
+      });
+      if (isLocked) {
+        statusEl.textContent = "Please sign in to start searching.";
+      }
+    }
+
+    async function initAuth() {
+      try {
+        const resp = await fetch("/v1/invites/config");
+        const data = await resp.json();
+        if (!data.supabase_url || !data.supabase_anon_key) {
+          setLockedState(true);
+          return;
+        }
+        supabaseClient = window.supabase.createClient(data.supabase_url, data.supabase_anon_key);
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        authToken = sessionData?.session?.access_token || "";
+        setLockedState(!authToken);
+      } catch (err) {
+        setLockedState(true);
+      }
+    }
+
+    function buildAuthHeaders() {
+      if (!authToken) return {};
+      return { Authorization: `Bearer ${authToken}` };
+    }
+
+    function updateModeAvailability() {
+      const selected = sourceInputs.filter((input) => input.checked);
+      const hasNoCrawl = selected.some((input) => input.dataset.crawl === "false");
+      if (hasNoCrawl) {
+        crawlInput.checked = false;
+        crawlInput.disabled = true;
+        modeNote.textContent = "Selected databases include non-crawlable sources. CRAWL disabled.";
+      } else {
+        crawlInput.disabled = false;
+        modeNote.textContent = "";
+      }
+      if (!crawlInput.checked && !searchInput.checked) {
+        searchInput.checked = true;
+      }
+    }
+
+    function getMode() {
+      if (crawlInput.checked && searchInput.checked) {
+        return "both";
+      }
+      if (crawlInput.checked) {
+        return "crawl";
+      }
+      return "search";
+    }
+
+    function renderSources(items, rankedItems) {
+      sourcesTable.innerHTML = "";
+      const indexMap = new Map();
+      if (rankedItems && rankedItems.length) {
+        rankedItems.forEach((item, idx) => {
+          if (item.url) {
+            indexMap.set(item.url, idx + 1);
+          }
+        });
+      }
+      if (!items || !items.length) {
+        const row = document.createElement("tr");
+        row.innerHTML = "<td colspan=\"6\">No sources found</td>";
+        sourcesTable.appendChild(row);
+        return;
+      }
+      items.forEach((item) => {
+        const row = document.createElement("tr");
+        const title = item.title || item.url || "-";
+        const link = item.url || "";
+        const venue = item.venue || "-";
+        const year = item.year || "-";
+        const index = link && indexMap.has(link) ? `[${indexMap.get(link)}]` : "-";
+        let source = item.source || "";
+        if (!source && link) {
+          try {
+            const host = new URL(link).hostname.replace(/^www\./, "");
+            source = host;
+          } catch (err) {
+            source = "-";
+          }
+        }
+        row.innerHTML = `
+          <td>${title}</td>
+          <td>${index}</td>
+          <td>${venue}</td>
+          <td>${year}</td>
+          <td>${source || "-"}</td>
+          <td>${link ? `<a class=\"link\" href=\"${link}\" target=\"_blank\">Link</a>` : "-"}</td>
+        `;
+        sourcesTable.appendChild(row);
+      });
+    }
+
+    function buildParams() {
+      const query = queryInput.value.trim();
+      const sources = getSelectedSources();
+      const mode = getMode();
+      const fuzzy = fuzzyInput.checked;
+      const autoTranslate = translateInput.checked;
+      const size = getSize();
+      const customSites = parseCustomSites(customSitesInput.value.trim());
+      return { query, sources, mode, fuzzy, autoTranslate, size, customSites };
+    }
+
+    function buildExportUrl(ext) {
+      const { query, sources, mode, fuzzy, autoTranslate, size, customSites } = buildParams();
+      if (!query) {
+        statusEl.textContent = "Please enter a search query.";
+        return "";
+      }
+      const params = new URLSearchParams({
+        q: query,
+        mode,
+        sources: sources.join(","),
+        fuzzy: String(fuzzy),
+        auto_translate: String(autoTranslate),
+        size,
+      });
+      if (customSites.length) {
+        params.set("custom_sites", customSites.join(","));
+      }
+      return `/v1/literature/export.${ext}?${params.toString()}`;
+    }
+
+    async function runSearch() {
+      if (locked) {
+        statusEl.textContent = "Please sign in to start searching.";
+        return;
+      }
+      const { query, sources, mode, fuzzy, autoTranslate, size, customSites } = buildParams();
+      if (!query) {
+        statusEl.textContent = "Please enter a search query.";
+        return;
+      }
+      submitBtn.disabled = true;
+      statusEl.textContent = "Searching...";
+      errorsEl.textContent = "";
+      answerEl.textContent = "Generating synthesis...";
+      sourcesTable.innerHTML = "";
+      const params = new URLSearchParams({
+        q: query,
+        mode,
+        sources: sources.join(","),
+        fuzzy: String(fuzzy),
+        auto_translate: String(autoTranslate),
+        size,
+      });
+      if (customSites.length) {
+        params.set("custom_sites", customSites.join(","));
+      }
+      try {
+        const resp = await fetch(`/v1/literature/search?${params.toString()}`, {
+          headers: buildAuthHeaders(),
+        });
+        const data = await resp.json();
+        answerEl.textContent = data.result || "No synthesis available";
+        const allSources = (data.meta && data.meta.all_sources) ? data.meta.all_sources : data.sources;
+        renderSources(allSources || [], data.sources || []);
+        const errors = data.errors || [];
+        errorsEl.textContent = errors.length ? `Note: ${errors.join(" | ")}` : "";
+        const count = allSources ? allSources.length : 0;
+        statusEl.textContent = `Complete: ${count} sources found (mode: ${mode}, count: ${size}).`;
+        saveHistory({
+          id: String(Date.now()),
+          time: new Date().toLocaleString(),
+          query,
+          mode,
+          sources,
+          customSites,
+          customSitesRaw: customSitesInput.value.trim(),
+          fuzzy,
+          autoTranslate,
+          size,
+          sizeCustom: sizeCustomInput.value,
+          result: data.result || "",
+          allSources: allSources || [],
+          rankedSources: data.sources || [],
+        });
+      } catch (err) {
+        statusEl.textContent = "Request failed. Please try again later.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveHistory(entry) {
+      const history = loadHistory();
+      const next = [entry, ...history].slice(0, HISTORY_LIMIT);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      renderHistory();
+    }
+
+    function applyHistory(item) {
+      queryInput.value = item.query || "";
+      customSitesInput.value = item.customSitesRaw || (item.customSites || []).join(", ");
+      fuzzyInput.checked = item.fuzzy !== false;
+      translateInput.checked = item.autoTranslate !== false;
+      const sizeValue = Number(item.size || 10);
+      sizeInputs.forEach(input => {
+        if (input.value === "10") {
+          input.checked = sizeValue === 10;
+        } else if (input.value === "25") {
+          input.checked = sizeValue === 25;
+        }
+      });
+      sizeCustomInput.value = item.sizeCustom || (sizeValue !== 10 && sizeValue !== 25 ? String(sizeValue) : "100");
+      customActive = sizeValue !== 10 && sizeValue !== 25;
+      sizeCustomBox.classList.toggle("active", customActive);
+      sourceInputs.forEach(input => {
+        input.checked = (item.sources || []).includes(input.value);
+      });
+      crawlInput.checked = item.mode === "crawl" || item.mode === "both";
+      searchInput.checked = item.mode === "search" || item.mode === "both";
+      updateModeAvailability();
+      answerEl.textContent = item.result || "No synthesis available";
+      renderSources(item.allSources || [], item.rankedSources || []);
+      statusEl.textContent = `Restored: ${(item.allSources || []).length} sources`;
+      errorsEl.textContent = "";
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      if (!history.length) {
+        historyBox.textContent = "No history yet.";
+        return;
+      }
+      historyBox.innerHTML = history.map(item => {
+        const sizeValue = Number(item.size || 10);
+        const sizeLabel = `${sizeValue} papers`;
+        return `
+          <div class="history-item" data-id="${item.id}">
+            <div class="history-title">${item.query || "(No query)"}</div>
+            <div class="history-meta">${item.mode || "both"} ${sizeLabel} ${item.time}</div>
+          </div>
+        `;
+      }).join("");
+      historyBox.querySelectorAll(".history-item").forEach(node => {
+        node.addEventListener("click", () => {
+          const selected = history.find(item => item.id === node.dataset.id);
+          if (selected) {
+            applyHistory(selected);
+          }
+        });
+      });
+    }
+
+    sourceInputs.forEach((input) => input.addEventListener("change", updateModeAvailability));
+    sizeInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        customActive = false;
+        sizeCustomBox.classList.remove("active");
+      });
+    });
+    sizeCustomInput.addEventListener("focus", () => {
+      customActive = true;
+      sizeCustomBox.classList.add("active");
+    });
+    sizeCustomInput.addEventListener("input", () => {
+      customActive = true;
+      sizeCustomBox.classList.add("active");
+    });
+    crawlInput.addEventListener("change", updateModeAvailability);
+    searchInput.addEventListener("change", updateModeAvailability);
+    submitBtn.addEventListener("click", runSearch);
+    async function downloadExport(ext) {
+      if (locked) {
+        statusEl.textContent = "Please sign in to export.";
+        return;
+      }
+      const url = buildExportUrl(ext);
+      if (!url) return;
+      try {
+        const resp = await fetch(url, { headers: buildAuthHeaders() });
+        if (!resp.ok) {
+          statusEl.textContent = "Export failed. Please try again later.";
+          return;
+        }
+        const blob = await resp.blob();
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `literature.${ext}`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      } catch (err) {
+        statusEl.textContent = "Export failed. Please try again later.";
+      }
+    }
+
+    exportButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ext = btn.getAttribute("data-export");
+        if (ext) {
+          downloadExport(ext);
+        }
+      });
+    });
+    updateModeAvailability();
+    sizeCustomBox.classList.toggle("active", customActive);
+    renderHistory();
+    initAuth();
+  </script>
+</body>
+</html>

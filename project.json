@@ -1,0 +1,67 @@
+{
+  "project": "crawl4ai-academic-jobs",
+  "description": "学术职位爬虫工具 - 专门用于爬取英国、北欧和美国的教授职位",
+  "version": "1.0.0",
+  "python_version": "3.13.7",
+  "dependencies": {
+    "crawl4ai": "latest",
+    "playwright": "installed",
+    "fastapi": "latest",
+    "uvicorn": "latest",
+    "pandas": "latest",
+    "openpyxl": "latest"
+  },
+  "scripts": {
+    "simple": "python scripts/examples/simple_example.py",
+    "jobs": "python scripts/jobs/academic_job_crawler.py",
+    "advanced": "python scripts/jobs/advanced_crawler.py",
+    "start": "./start.sh",
+    "web": "uvicorn app.main:app --reload --port 8000"
+  },
+  "directories": {
+    "results": "爬取结果保存目录",
+    "scripts": "脚本入口（jobs/examples）",
+    "docs": "项目文档",
+    "venv": "Python虚拟环境"
+  },
+  "target_regions": [
+    "英国 (UK)",
+    "北欧 (Nordic: Sweden, Norway, Denmark, Finland)",
+    "美国 (USA)"
+  ],
+  "job_sites": {
+    "uk": [
+      "jobs.ac.uk",
+      "timeshighereducation.com"
+    ],
+    "nordic": [
+      "academicwork.com",
+      "euraxess.se"
+    ],
+    "usa": [
+      "higheredjobs.com",
+      "chroniclevitae.com"
+    ],
+    "international": [
+      "academicjobsonline.org",
+      "nature.com/naturecareers",
+      "science.org/careers"
+    ]
+  },
+  "features": [
+    "异步爬取",
+    "批量处理",
+    "JSON和Markdown输出",
+    "LLM结构化提取",
+    "CSS选择器提取",
+    "单URL测试模式",
+    "FastAPI Web API",
+    "前端单页表单 + Excel 下载"
+  ],
+  "notes": [
+    "使用前请激活虚拟环境: source .venv/bin/activate",
+    "结果保存在 results/ 目录",
+    "爬取时请遵守网站的robots.txt和使用条款",
+    "建议在请求之间添加适当延迟"
+  ]
+}

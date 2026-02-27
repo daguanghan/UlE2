@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════════════════════════
+    UltraEvolve - AI-Native Multi-Agent Platform
+═══════════════════════════════════════════════════════════════════════════════
+
+Project Structure:
+    UltraEvolveWeb-final/
+    ├── app/                          → Main application
+    │   ├── main.py                   → FastAPI entry point
+    │   ├── static/                   → Frontend HTML/CSS/JS
+    │   ├── routers/                  → API routes
+    │   ├── services/                 → Business logic
+    │   └── agents/                   → Multi-agent system
+    ├── docs/                         → Documentation
+    ├── scripts/                      → Helper scripts
+    ├── tests/                        → Test files
+    ├── requirements.txt              → Python dependencies
+    ├── start.sh                      → Quick start script
+    ├── Dockerfile                    → Container config
+    └── README.md                     → Project documentation
+
+═══════════════════════════════════════════════════════════════════════════════
+    Quick Start
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Setup Environment:
+    $ python3 -m venv .venv
+    $ source .venv/bin/activate
+    $ pip install -r requirements.txt
+
+2. Configure:
+    $ cp .env.example .env
+    $ # Edit .env with your configuration
+
+3. Run:
+    $ ./start.sh
+    # Or directly:
+    $ uvicorn app.main:app --reload --port 8000
+
+═══════════════════════════════════════════════════════════════════════════════
+    Features
+═══════════════════════════════════════════════════════════════════════════════
+
+    ✅ L-Search - Literature Discovery Agent
+    ✅ P-Search - Patent Analysis Agent
+    ✅ TechPath - Technology Roadmap Agent
+    ✅ AJob - Global Academic Job Search Agent
+    ✅ Super-Agent Intelligence - Multi-agent orchestration
+
+═══════════════════════════════════════════════════════════════════════════════
+    Documentation
+═══════════════════════════════════════════════════════════════════════════════
+
+    📄 README.md                  - Project overview
+    📄 FEATURE_OVERVIEW.md         - Feature documentation
+    📄 USAGE_GUIDE.md             - Usage guide
+    📄 INSTALLATION_COMPLETE.md   - Installation guide
+    📄 web_app_spec.md            - Web app specification
+
+═══════════════════════════════════════════════════════════════════════════════
+    ✨ Ready to deploy!
+═══════════════════════════════════════════════════════════════════════════════

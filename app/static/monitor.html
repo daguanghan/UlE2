@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve System Monitor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 2rem; margin-bottom: 20px; text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+    .metric-label { color: #94a3b8; margin-top: 8px; }
+    .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status-healthy { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+    .status-warning { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    .service-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .service-healthy { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+    .service-unhealthy { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>UltraEvolve System Monitor</h1>
+    <div id="status-badge" class="status-badge status-healthy">System Healthy</div>
+    
+    <div class="grid" style="margin-top: 30px;">
+      <div class="card">
+        <div class="metric-value" id="uptime">-</div>
+        <div class="metric-label">Uptime</div>
+      </div>
+      <div class="card">
+        <div class="metric-value" id="cpu">-</div>
+        <div class="metric-label">CPU Usage</div>
+      </div>
+      <div class="card">
+        <div class="metric-value" id="memory">-</div>
+        <div class="metric-label">Memory Usage</div>
+      </div>
+      <div class="card">
+        <div class="metric-value" id="disk">-</div>
+        <div class="metric-label">Disk Usage</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom: 16px; color: #e2e8f0;">Service Status</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span>Database Connection</span>
+        <span id="db-status" class="service-status service-healthy">Healthy</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span>LLM Service</span>
+        <span id="llm-status" class="service-status service-healthy">Healthy</span>
+      </div>
+      <div id="slow-queries" style="color: #f59e0b; margin-top: 16px; display: none;">
+        Warning: Slow queries detected
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px; text-align: center;">
+      Auto-refresh: Every 5s | Last updated: <span id="last-update">-</span>
+    </div>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      try {
+        const resp = await fetch('/v1/health/detailed');
+        const data = await resp.json();
+        
+        const statusBadge = document.getElementById('status-badge');
+        if (data.status === 'healthy') {
+          statusBadge.className = 'status-badge status-healthy';
+          statusBadge.textContent = 'System Healthy';
+        } else if (data.status === 'degraded') {
+          statusBadge.className = 'status-badge status-warning';
+          statusBadge.textContent = 'Degraded';
+        }
+        
+        document.getElementById('uptime').textContent = data.uptime_human || '-';
+        document.getElementById('cpu').textContent = (data.system?.cpu_percent || 0) + '%';
+        document.getElementById('memory').textContent = (data.system?.memory_percent || 0) + '%';
+        document.getElementById('disk').textContent = (data.system?.disk_percent || 0) + '%';
+        
+        const dbHealthy = data.services?.database?.connected;
+        const dbStatus = document.getElementById('db-status');
+        dbStatus.className = 'service-status ' + (dbHealthy ? 'service-healthy' : 'service-unhealthy');
+        dbStatus.textContent = dbHealthy ? 'Healthy' : 'Error';
+        
+        const llmHealthy = data.services?.llm?.available;
+        const llmStatus = document.getElementById('llm-status');
+        llmStatus.className = 'service-status ' + (llmHealthy ? 'service-healthy' : 'service-unhealthy');
+        llmStatus.textContent = llmHealthy ? 'Healthy' : 'Not Configured';
+        
+        const slowCount = data.metrics?.slow_queries_1h || 0;
+        const slowWarning = document.getElementById('slow-queries');
+        if (slowCount > 0) {
+          slowWarning.style.display = 'block';
+          slowWarning.textContent = `Warning: ${slowCount} slow query(ies) detected`;
+        } else {
+          slowWarning.style.display = 'none';
+        }
+        
+        document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+      } catch (err) {
+        console.error('Failed to load status:', err);
+      }
+    }
+    
+    loadStatus();
+    setInterval(loadStatus, 5000);
+  </script>
+</body>
+</html>

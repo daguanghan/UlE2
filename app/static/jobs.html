@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve | Global Academic Jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5f6b7b;
+      --accent: #1f7a6c;
+      --stroke: #e5e7eb;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --font-display: "Space Grotesk", "Inter", sans-serif;
+      --font-body: "Inter", "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 15px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1100px, 94vw);
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: #f9faf7;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .back { color: var(--muted); font-size: 14px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 20px 0 10px;
+      align-items: start;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      color: var(--muted);
+      background: #fff;
+      font-family: var(--font-display);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 34px);
+      margin: 10px 0;
+    }
+    p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+    .field-row {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .field-row { grid-template-columns: 1.4fr 0.8fr; }
+    }
+    label { font-size: 14px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+    .inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      font-size: 12px;
+      color: var(--muted);
+      background: #fafaf7;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .note { font-size: 13px; color: var(--muted); }
+    .section { padding: 6px 0 24px; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    .preview {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      table-layout: fixed;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--stroke);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    th:nth-child(1) { width: 34%; }
+    th:nth-child(2) { width: 18%; }
+    th:nth-child(3) { width: 14%; }
+    th:nth-child(4) { width: 14%; }
+    th:nth-child(5) { width: 8%; }
+    th:nth-child(6) { width: 12%; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .toggle {
+      position: relative;
+      display: block;
+    }
+    .toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toggle span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .toggle input:checked + span {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(31, 122, 108, 0.18);
+    }
+    #jobs-levels {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn:disabled,
+    .btn-ghost.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+    }
+    .cv-row {
+      display: grid;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .cv-row { grid-template-columns: 1fr auto; align-items: center; }
+    }
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+    .history-item {
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .history-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(31, 122, 108, 0.12);
+    }
+    .history-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .history-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      padding: 20px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">UltraEvolve</div>
+      <a class="back" href="/">Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">04 Global Academic Jobs</span>
+        <h1>Global Academic Job Search</h1>
+        <p>Multi-source aggregation, deduplication, and subscription alerts. Export to CSV/ICS.</p>
+      </div>
+      <div class="card">
+        <div class="field-row">
+          <div>
+            <label>Keywords</label>
+            <input id="jobs-keywords" type="text" placeholder="postdoc concrete durability" />
+          </div>
+          <div>
+            <label>Region</label>
+            <select id="jobs-region">
+              <option value="">Global</option>
+              <option value="eu">Europe</option>
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="anz">Australia/NZ</option>
+              <option value="germany">Germany</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Custom Sites (comma/space separated)</label>
+          <input id="jobs-custom-sites" type="text" placeholder="jobs.ac.uk, nature.com, https://example.com/jobs" />
+        </div>
+        <label>Search Mode</label>
+        <div class="toggle-grid">
+          <label class="toggle"><input id="jobs-mode-crawl" type="checkbox" checked /><span>CRAWL</span></label>
+          <label class="toggle"><input id="jobs-mode-search" type="checkbox" checked /><span>SEARCH</span></label>
+        </div>
+        <label>Advanced Settings</label>
+        <div class="toggle-grid" id="jobs-advanced">
+          <label class="toggle"><input id="jobs-fuzzy" type="checkbox" checked /><span>Fuzzy Search</span></label>
+          <label class="toggle"><input id="jobs-translate" type="checkbox" checked /><span>Auto Translate</span></label>
+        </div>
+        <label>Position Level</label>
+        <div class="toggle-grid" id="jobs-levels"></div>
+        <label>Sites (2 popular sites pre-selected by region)</label>
+        <div class="toggle-grid" id="jobs-sites"></div>
+        <label>Upload CV (PDF/DOCX)</label>
+        <div class="cv-row">
+          <input id="jobs-cv-file" type="file" accept=".pdf,.docx" />
+          <button class="btn-ghost" id="jobs-cv-analyze" type="button">Parse & Generate Keywords</button>
+        </div>
+        <div class="note" id="jobs-cv-status">Optional: Parse CV and auto-fill keywords.</div>
+        <div class="inline" id="jobs-cv-tags"></div>
+        <button class="btn" id="jobs-search" type="button">Start Search</button>
+        <div class="actions">
+          <a class="btn-ghost" id="jobs-export-csv" href="#">Export CSV</a>
+          <a class="btn-ghost" id="jobs-export-ics" href="#">Export ICS</a>
+          <a class="btn-ghost" id="jobs-export-ai" href="#">Export AI (JSONL)</a>
+        </div>
+        <div class="note" id="jobs-status">Enter keywords or search directly.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="section-title">Results Preview</div>
+        <div class="preview" id="jobs-results">Job listings, sources, and last update times will appear here.</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="card">
+        <div class="section-title">Search History</div>
+        <div class="history-list" id="jobs-history">No history yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>UltraEvolve 2025</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const keywordInput = document.getElementById('jobs-keywords');
+    const regionSelect = document.getElementById('jobs-region');
+    const customSitesInput = document.getElementById('jobs-custom-sites');
+    const modeCrawl = document.getElementById('jobs-mode-crawl');
+    const modeSearch = document.getElementById('jobs-mode-search');
+    const fuzzyInput = document.getElementById('jobs-fuzzy');
+    const translateInput = document.getElementById('jobs-translate');
+    const levelsBox = document.getElementById('jobs-levels');
+    const sitesBox = document.getElementById('jobs-sites');
+    const resultsBox = document.getElementById('jobs-results');
+    const statusBox = document.getElementById('jobs-status');
+    const exportCsv = document.getElementById('jobs-export-csv');
+    const exportIcs = document.getElementById('jobs-export-ics');
+    const exportAi = document.getElementById('jobs-export-ai');
+    const cvFileInput = document.getElementById('jobs-cv-file');
+    const cvAnalyzeBtn = document.getElementById('jobs-cv-analyze');
+    const cvStatus = document.getElementById('jobs-cv-status');
+    const cvTags = document.getElementById('jobs-cv-tags');
+    const historyBox = document.getElementById('jobs-history');
+    const searchBtn = document.getElementById('jobs-search');
+    const exportLinks = [exportCsv, exportIcs, exportAi];
+    let supabaseClient = null;
+    let authToken = '';
+    let locked = true;
+
+    const HISTORY_KEY = 'ue.jobs.history';
+    const HISTORY_LIMIT = 12;
+
+    function setLockedState(isLocked) {
+      locked = isLocked;
+      searchBtn.disabled = isLocked;
+      cvAnalyzeBtn.disabled = isLocked;
+      exportLinks.forEach((link) => link.classList.toggle('locked', isLocked));
+      if (isLocked) {
+        statusBox.textContent = 'Please sign in to start searching.';
+      }
+    }
+
+    async function initAuth() {
+      try {
+        const resp = await fetch('/v1/invites/config');
+        const data = await resp.json();
+        if (!data.supabase_url || !data.supabase_anon_key) {
+          setLockedState(true);
+          return;
+        }
+        supabaseClient = window.supabase.createClient(data.supabase_url, data.supabase_anon_key);
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        authToken = sessionData?.session?.access_token || '';
+        setLockedState(!authToken);
+      } catch (err) {
+        setLockedState(true);
+      }
+    }
+
+    function buildAuthHeaders() {
+      if (!authToken) return {};
+      return { Authorization: `Bearer ${authToken}` };
+    }
+
+    const SITE_OPTIONS = [
+      { name: 'euraxess.ec.europa.eu', label: 'Euraxess', region: 'eu' },
+      { name: 'universitypositions.eu', label: 'UniversityPositions', region: 'eu' },
+      { name: 'jobbnorge.no', label: 'Jobbnorge', region: 'eu' },
+      { name: 'academicjobsonline.org', label: 'AcademicJobsOnline (AJO)', region: 'us' },
+      { name: 'higheredjobs.com', label: 'HigherEdJobs', region: 'us' },
+      { name: 'chroniclevitae.com', label: 'ChronicleVitae', region: 'us' },
+      { name: 'nature.com', label: 'Nature Careers', region: 'global' },
+      { name: 'jobs.ac.uk', label: 'Jobs.ac.uk', region: 'uk' },
+      { name: 'timeshighereducation.com', label: 'Times Higher Education', region: 'uk' },
+      { name: 'findaphd.com', label: 'FindAPhD', region: 'uk' },
+      { name: 'seek.com.au', label: 'SEEK', region: 'anz' },
+      { name: 'timeshighereducation.com.au', label: 'THE Australia', region: 'anz' },
+      { name: 'academics.com', label: 'Academics.com', region: 'germany' },
+      { name: 'euraxess.de', label: 'Euraxess DE', region: 'germany' },
+      { name: 'science.org', label: 'Science Careers', region: 'global' }
+    ];
+
+    const REGION_DEFAULTS = {
+      eu: ['euraxess.ec.europa.eu', 'universitypositions.eu'],
+      us: ['higheredjobs.com', 'chroniclevitae.com'],
+      uk: ['jobs.ac.uk', 'timeshighereducation.com'],
+      anz: ['seek.com.au', 'timeshighereducation.com.au'],
+      germany: ['academics.com', 'euraxess.de'],
+      global: ['nature.com', 'science.org']
+    };
+
+    const LEVEL_OPTIONS = [
+      { id: 'phd', label: 'PhD' },
+      { id: 'postdoc', label: 'Postdoc' },
+      { id: 'lecturer', label: 'Lecturer/Assistant Prof' },
+      { id: 'associate', label: 'Associate Prof/Senior Lecturer' },
+      { id: 'professor', label: 'Professor' }
+    ];
+
+    const SOURCE_ALIASES = {
+      'euraxess.europa.eu': 'euraxess.ec.europa.eu'
+    };
+
+    function normalizeRegion(value) {
+      return value || 'global';
+    }
+
+    function normalizeSourceName(value) {
+      return SOURCE_ALIASES[value] || value;
+    }
+
+    function parseCustomSites(value) {
+      if (!value) return [];
+      return value.split(/[\s,;|]+/)
+        .map(item => normalizeSourceName(item.trim()))
+        .filter(Boolean);
+    }
+
+    function renderSites(regionValue) {
+      const region = normalizeRegion(regionValue);
+      const defaults = REGION_DEFAULTS[region] || REGION_DEFAULTS.global;
+      const sites = SITE_OPTIONS.filter(site => site.region === region || site.region === 'global');
+      sitesBox.innerHTML = sites.map(site => {
+        const checked = defaults.includes(site.name) ? 'checked' : '';
+        return `<label class="toggle"><input type="checkbox" value="${site.name}" ${checked} /><span>${site.label}</span></label>`;
+      }).join('');
+    }
+
+    function renderLevels() {
+      const levelItems = LEVEL_OPTIONS.map(level => {
+        return `<label class="toggle"><input type="checkbox" data-level value="${level.id}" checked /><span>${level.label}</span></label>`;
+      }).join('');
+      levelsBox.innerHTML = `
+        <label class="toggle"><input type="checkbox" id="jobs-level-all" checked /><span>Select All</span></label>
+        ${levelItems}
+      `;
+      const allBox = document.getElementById('jobs-level-all');
+      const levelBoxes = Array.from(levelsBox.querySelectorAll('input[data-level]'));
+      allBox.addEventListener('change', () => {
+        levelBoxes.forEach(box => { box.checked = allBox.checked; });
+      });
+      levelBoxes.forEach(box => {
+        box.addEventListener('change', () => {
+          const allChecked = levelBoxes.every(item => item.checked);
+          allBox.checked = allChecked;
+        });
+      });
+    }
+
+    function getSelectedSources() {
+      return Array.from(sitesBox.querySelectorAll('input[type="checkbox"]'))
+        .filter(input => input.checked)
+        .map(input => normalizeSourceName(input.value));
+    }
+
+    function getSelectedLevels() {
+      return Array.from(levelsBox.querySelectorAll('input[data-level]'))
+        .filter(input => input.checked)
+        .map(input => input.value);
+    }
+
+    function getActiveLevels() {
+      const selected = getSelectedLevels();
+      if (!selected.length) {
+        const allBox = document.getElementById('jobs-level-all');
+        if (allBox) {
+          allBox.checked = true;
+        }
+        levelsBox.querySelectorAll('input[data-level]').forEach(input => { input.checked = true; });
+        return LEVEL_OPTIONS.map(level => level.id);
+      }
+      return selected;
+    }
+
+    function getMode() {
+      const useCrawl = modeCrawl.checked;
+      const useSearch = modeSearch.checked;
+      if (!useCrawl && !useSearch) {
+        modeCrawl.checked = true;
+        modeSearch.checked = true;
+        return 'both';
+      }
+      if (useCrawl && useSearch) return 'both';
+      return useCrawl ? 'crawl' : 'search';
+    }
+
+    function buildQuery() {
+      const params = new URLSearchParams();
+      const keyword = keywordInput.value.trim();
+      const region = regionSelect.value.trim();
+      const mode = getMode();
+      const fuzzy = fuzzyInput ? fuzzyInput.checked : true;
+      const autoTranslate = translateInput ? translateInput.checked : true;
+      const sources = getSelectedSources();
+      const levels = getActiveLevels();
+      const customSites = parseCustomSites(customSitesInput.value.trim());
+      if (keyword) params.set('keywords', keyword);
+      if (region) params.set('region', region);
+      if (mode) params.set('mode', mode);
+      params.set('fuzzy', String(fuzzy));
+      params.set('auto_translate', String(autoTranslate));
+      if (sources.length) params.set('sources', sources.join(','));
+      if (customSites.length) params.set('custom_sites', customSites.join(','));
+      if (levels.length && levels.length !== LEVEL_OPTIONS.length) params.set('levels', levels.join(','));
+      return params.toString();
+    }
+
+    function renderTable(items) {
+      if (!items || items.length === 0) {
+        resultsBox.textContent = 'No results found.';
+        return;
+      }
+      const rows = items.slice(0, 50).map(item => `
+        <tr>
+          <td>${item.title || '-'}</td>
+          <td>${item.org || '-'}</td>
+          <td>${item.location || '-'}</td>
+          <td>${item.date || '-'}</td>
+          <td><a class="link" href="${item.link || '#'}" target="_blank">Link</a></td>
+          <td>${item.source || '-'}</td>
+        </tr>
+      `).join('');
+      resultsBox.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Institution</th>
+              <th>Location</th>
+              <th>Deadline</th>
+              <th>Link</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveHistory(entry) {
+      const history = loadHistory();
+      const next = [entry, ...history].slice(0, HISTORY_LIMIT);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      if (!history.length) {
+        historyBox.textContent = 'No history yet.';
+        return;
+      }
+      historyBox.innerHTML = history.map(item => `
+        <div class="history-item" data-id="${item.id}">
+          <div class="history-title">${item.query || '(No keywords)'}</div>
+          <div class="history-meta">${item.region || 'global'} ${item.mode || 'both'} ${item.count || 0} results ${item.time}</div>
+        </div>
+      `).join('');
+      historyBox.querySelectorAll('.history-item').forEach(node => {
+        node.addEventListener('click', () => {
+          const selected = history.find(item => item.id === node.dataset.id);
+          if (selected) {
+            applyHistory(selected);
+          }
+        });
+      });
+    }
+
+    function applyHistory(item) {
+      keywordInput.value = item.query || '';
+      regionSelect.value = item.region || '';
+      renderSites(regionSelect.value);
+      if (customSitesInput) {
+        customSitesInput.value = item.customSitesRaw || (item.customSites || []).join(', ');
+      }
+      modeCrawl.checked = item.mode === 'crawl' || item.mode === 'both';
+      modeSearch.checked = item.mode === 'search' || item.mode === 'both';
+      if (fuzzyInput) fuzzyInput.checked = item.fuzzy !== false;
+      if (translateInput) translateInput.checked = item.autoTranslate !== false;
+      const sourceSet = new Set((item.sources || []).map(normalizeSourceName));
+      sitesBox.querySelectorAll('input[type="checkbox"]').forEach(input => {
+        input.checked = sourceSet.size ? sourceSet.has(normalizeSourceName(input.value)) : input.checked;
+      });
+      const levelSet = new Set(item.levels || []);
+      const levelInputs = Array.from(levelsBox.querySelectorAll('input[data-level]'));
+      if (levelSet.size) {
+        levelInputs.forEach(input => { input.checked = levelSet.has(input.value); });
+      }
+      const allBox = document.getElementById('jobs-level-all');
+      if (allBox) {
+        allBox.checked = levelInputs.every(input => input.checked);
+      }
+      renderTable(item.results || []);
+      statusBox.textContent = `Restored: ${item.count || 0} results`;
+    }
+
+    function renderCvTags(list) {
+      if (!list || !list.length) {
+        cvTags.innerHTML = '';
+        return;
+      }
+      cvTags.innerHTML = list.map(tag => `<span class="pill">${tag}</span>`).join('');
+    }
+
+    async function analyzeCv() {
+      if (locked) {
+        cvStatus.textContent = 'Please sign in to parse CV.';
+        return;
+      }
+      const file = cvFileInput.files && cvFileInput.files[0];
+      if (!file) {
+        cvStatus.textContent = 'Please select a PDF or DOCX resume.';
+        return;
+      }
+      cvStatus.textContent = 'Parsing...';
+      try {
+        const form = new FormData();
+        form.append('file', file);
+        const resp = await fetch('/v1/jobs/cv/keywords', { method: 'POST', body: form, headers: buildAuthHeaders() });
+        const data = await resp.json();
+        if (!resp.ok) {
+          cvStatus.textContent = data.detail || 'Parsing failed.';
+          return;
+        }
+        const result = data.result || {};
+        if (result.suggested_query) {
+          keywordInput.value = result.suggested_query;
+        }
+        renderCvTags([...(result.titles || []), ...(result.keywords || [])]);
+        cvStatus.textContent = result.summary || 'Keywords generated.';
+      } catch (err) {
+        cvStatus.textContent = 'Parsing failed. Please try again.';
+      }
+    }
+
+    async function runSearch() {
+      if (locked) {
+        statusBox.textContent = 'Please sign in to start searching.';
+        return;
+      }
+      const query = buildQuery();
+      const url = query ? `/v1/jobs/search?${query}` : '/v1/jobs/search';
+      statusBox.textContent = 'Searching...';
+      resultsBox.textContent = 'Loading job listings...';
+      try {
+        const res = await fetch(url, { headers: buildAuthHeaders() });
+        const data = await res.json();
+        const items = data.result || [];
+        const mode = getMode();
+        const sources = getSelectedSources();
+        const levels = getActiveLevels();
+        const customSites = parseCustomSites(customSitesInput.value.trim());
+        const errors = data.errors || [];
+        const stats = data.stats || {};
+        const detailParts = [];
+        if (Number.isFinite(stats.crawl_count)) detailParts.push(`crawl ${stats.crawl_count}`);
+        if (Number.isFinite(stats.search_seed_count)) detailParts.push(`seed ${stats.search_seed_count}`);
+        if (Number.isFinite(stats.search_expand_count)) detailParts.push(`expand ${stats.search_expand_count}`);
+        if (Number.isFinite(stats.search_fallback_count) && stats.search_fallback_count) detailParts.push(`fallback ${stats.search_fallback_count}`);
+        if (Number.isFinite(stats.filtered_out) && stats.filtered_out) detailParts.push(`filtered ${stats.filtered_out}`);
+        if (customSites.length) detailParts.push(`custom ${customSites.length}`);
+        const detailText = detailParts.length ? ` | ${detailParts.join(' / ')}` : '';
+        statusBox.textContent = `Found ${items.length} positions (${mode}, ${sources.length} sources, ${levels.length} levels)${detailText}` + (errors.length ? `; ${errors[0]}` : '');
+        renderTable(items);
+        saveHistory({
+          id: String(Date.now()),
+          time: new Date().toLocaleString(),
+          query: keywordInput.value.trim(),
+          region: regionSelect.value.trim() || 'global',
+          mode,
+          sources,
+          levels,
+          customSites,
+          customSitesRaw: customSitesInput.value.trim(),
+          fuzzy: fuzzyInput ? fuzzyInput.checked : true,
+          autoTranslate: translateInput ? translateInput.checked : true,
+          count: items.length,
+          results: items,
+        });
+      } catch (err) {
+        statusBox.textContent = 'Search failed. Please try again later.';
+        resultsBox.textContent = 'Unable to retrieve results.';
+      }
+    }
+
+    async function downloadExport(ext) {
+      if (locked) {
+        statusBox.textContent = 'Please sign in to export.';
+        return;
+      }
+      const query = buildQuery();
+      const url = query ? `/v1/jobs/export.${ext}?${query}` : `/v1/jobs/export.${ext}`;
+      try {
+        const resp = await fetch(url, { headers: buildAuthHeaders() });
+        if (!resp.ok) {
+          statusBox.textContent = 'Export failed. Please try again later.';
+          return;
+        }
+        const blob = await resp.blob();
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `jobs.${ext === 'ai.jsonl' ? 'jsonl' : ext}`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      } catch (err) {
+        statusBox.textContent = 'Export failed. Please try again later.';
+      }
+    }
+
+    regionSelect.addEventListener('change', () => renderSites(regionSelect.value));
+    searchBtn.addEventListener('click', runSearch);
+    cvAnalyzeBtn.addEventListener('click', analyzeCv);
+    exportCsv.addEventListener('click', (event) => { event.preventDefault(); downloadExport('csv'); });
+    exportIcs.addEventListener('click', (event) => { event.preventDefault(); downloadExport('ics'); });
+    exportAi.addEventListener('click', (event) => { event.preventDefault(); downloadExport('ai.jsonl'); });
+    renderLevels();
+    renderSites(regionSelect.value);
+    renderHistory();
+    initAuth();
+  </script>
+</body>
+</html>

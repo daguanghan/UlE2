@@ -1,0 +1,5 @@
+# Example invite codes
+ABC123
+DEF456
+GHI789
+# Add more invite codes here

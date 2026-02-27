@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve Hub | Super-Agent Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ultra-primary: #1f7a6c;
+      --ultra-accent: #f18f01;
+      --ultra-dark: #0f172a;
+      --ultra-glow: #10b981;
+      --ultra-bg: #f6f7f3;
+      --ultra-card: #ffffff;
+      --ultra-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --font-display: "Space Grotesk", "Inter", sans-serif;
+      --font-body: "Inter", "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      background: var(--ultra-bg);
+      color: var(--ultra-dark);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #fdfdf8;
+      border-bottom: 1px solid #e7e7e2;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a {
+      color: var(--ultra-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 980px;
+      margin: 32px auto 60px;
+      padding: 0 24px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      background: linear-gradient(135deg, var(--ultra-primary), var(--ultra-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: clamp(28px, 4vw, 36px);
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      color: var(--ultra-accent);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--ultra-card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--ultra-shadow);
+      margin-bottom: 24px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      font-family: var(--font-body);
+      transition: border-color 0.3s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--ultra-primary);
+    }
+    button {
+      margin-top: 12px;
+      padding: 12px 24px;
+      background: var(--ultra-primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-display);
+    }
+    button:hover {
+      background: var(--ultra-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .confirm-dialog {
+      border: 2px solid var(--ultra-accent);
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+    .confirm-dialog.active { display: block; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .confirm-dialog h3 {
+      color: var(--ultra-accent);
+      margin: 0 0 12px;
+    }
+    .confirm-message {
+      background: #fffbeb;
+      padding: 16px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      margin: 16px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .confirm-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-confirm { background: var(--ultra-glow); }
+    .btn-cancel { background: #ef4444; }
+    .result-section { display: none; }
+    .result-section.active { display: block; }
+    .result-content { white-space: pre-wrap; line-height: 1.8; }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .status-completed { background: #d1fae5; color: #065f46; }
+    .status-failed { background: #fee2e2; color: #991b1b; }
+    .note { margin-top: 10px; font-size: 13px; color: #6b7280; }
+    .examples { margin-top: 12px; }
+    .examples summary {
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 13px;
+      list-style: none;
+    }
+    .examples summary::-webkit-details-marker { display: none; }
+    .examples-list { margin-top: 12px; max-height: 300px; overflow-y: auto; }
+    .examples-item {
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+    .examples-item:hover { background: #e5e7eb; }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .button-muted { background: #6b7280; }
+    .button-warn { background: #f59e0b; }
+    .metrics-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+    }
+    .metrics-card h3 { margin: 0 0 12px; color: #ffffff; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .metrics-item {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .metrics-value { font-size: 22px; font-weight: 700; }
+    .metrics-label { font-size: 12px; opacity: 0.9; }
+    .metrics-tools { margin-top: 12px; font-size: 13px; }
+    .history-section { display: none; }
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .history-list { max-height: 400px; overflow-y: auto; }
+    .history-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f9fafb;
+    }
+    .history-meta { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+    .history-query { font-weight: 600; margin-bottom: 8px; }
+    .history-result { font-size: 13px; color: #374151; }
+    .result-actions { display: none; margin-top: 16px; text-align: center; }
+    .agents-section h2 { font-family: var(--font-display); margin: 0 0 8px; }
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .agent-card {
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      background: var(--ultra-card);
+      padding: 18px;
+      box-shadow: var(--ultra-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .agent-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--ultra-glow);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.18);
+    }
+    .agent-card.disabled { opacity: 0.7; border-style: dashed; }
+    .agent-head { display: flex; align-items: center; justify-content: space-between; }
+    .agent-icon { font-size: 24px; }
+    .agent-status {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .status-live { background: rgba(16, 185, 129, 0.16); color: #065f46; }
+    .status-soon { background: rgba(241, 143, 1, 0.2); color: #9a5300; }
+    .agent-title { font-family: var(--font-display); font-size: 18px; margin: 0; }
+    .agent-subtitle { font-size: 12px; color: #6b7280; margin: 0; }
+    .agent-desc { font-size: 13px; color: #4b5563; line-height: 1.6; margin: 0; }
+    .agent-footer { margin-top: auto; font-size: 12px; color: var(--ultra-primary); font-weight: 600; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 36px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+    }
+    .toast.active { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 640px) {
+      header { padding: 12px 20px; }
+      .confirm-buttons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">UltraEvolve</a>
+    <a href="/">Back to Home</a>
+  </header>
+
+  <main class="container">
+    <h1>Super-Agent Intelligence</h1>
+    <div class="subtitle">UltraEvolve Hub AI-Native Evolution Platform</div>
+
+    <section class="card metrics-card" id="metrics-card">
+      <h3>Performance Overview (Last 7 Days)</h3>
+      <div class="metrics-grid">
+        <div class="metrics-item">
+          <div class="metrics-value" id="metric-total">-</div>
+          <div class="metrics-label">Total Queries</div>
+        </div>
+        <div class="metrics-item">
+          <div class="metrics-value" id="metric-success">-</div>
+          <div class="metrics-label">Success Rate</div>
+        </div>
+        <div class="metrics-item">
+          <div class="metrics-value" id="metric-duration">-</div>
+          <div class="metrics-label">Avg Duration</div>
+        </div>
+      </div>
+      <div class="metrics-tools"><strong>Top Tools:</strong><span id="metric-tools">-</span></div>
+    </section>
+
+    <section class="card">
+      <textarea id="query-input" placeholder="Example: Find latest papers on AI chips and relevant academic positions"></textarea>
+      <div class="action-row">
+        <button id="query-btn">Send Query</button>
+        <button class="button-muted" id="view-history-btn" type="button">View History</button>
+        <button class="button-muted" id="view-trust-btn" type="button">Trust Management</button>
+        <button class="button-muted" id="help-btn" type="button">User Guide</button>
+      </div>
+      <div class="note" id="auth-note">Ready.</div>
+      <details class="examples" id="examples-details">
+        <summary>View Examples</summary>
+        <div class="examples-list" id="examples-container">
+          <p style="color: #9ca3af; text-align: center;">Loading...</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card confirm-dialog" id="confirm-dialog">
+      <h3>Execution Confirmation</h3>
+      <div class="confirm-message" id="confirm-message"></div>
+      <div class="confirm-buttons">
+        <button class="btn-confirm" id="btn-confirm">Confirm</button>
+        <button class="btn-cancel" id="btn-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section class="card result-section" id="result-container">
+      <h2>Result <span class="status-badge" id="status-badge"></span></h2>
+      <div class="result-content" id="result-content"></div>
+      <div class="result-actions" id="result-actions">
+        <button class="button-warn" id="retry-btn" type="button">Retry</button>
+        <button class="button-muted" id="copy-result-btn" type="button">Copy Result</button>
+      </div>
+    </section>
+
+    <section class="card history-section" id="history-section">
+      <div class="history-toolbar">
+        <h2 style="margin: 0;">Conversation History</h2>
+        <button class="button-muted" id="toggle-history-btn" type="button">Hide</button>
+      </div>
+      <div class="note" style="margin-top: 0;">Showing history for current account only.</div>
+      <div style="margin: 16px 0;">
+        <label style="font-size: 13px; color: #6b7280;">Select Session:</label>
+        <select id="session-selector" style="width: 100%; padding: 8px; margin-top: 6px; border-radius: 8px; border: 1px solid #e5e7eb;">
+          <option value="">All Sessions</option>
+        </select>
+      </div>
+      <div class="history-list" id="history-list">
+        <p style="color: #9ca3af; text-align: center;">Loading...</p>
+      </div>
+      <div class="history-toolbar" style="margin-top: 16px;">
+        <button class="button-muted" id="prev-page-btn" type="button" disabled>Previous</button>
+        <span id="page-info" style="font-size: 13px; color: #6b7280;">Page 1</span>
+        <button class="button-warn" id="next-page-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <section class="card history-section" id="trust-section">
+      <div class="history-toolbar">
+        <h2 style="margin: 0;">Tool Trust List</h2>
+        <button class="button-muted" id="toggle-trust-btn" type="button">Hide</button>
+      </div>
+      <p class="note" style="margin-top: 0;">Tools are automatically trusted after 10 confirmations.</p>
+      <div class="history-list" id="trust-list">
+        <p style="color: #9ca3af; text-align: center;">Loading...</p>
+      </div>
+    </section>
+
+    <section class="agents-section">
+      <h2>Specialized Agents</h2>
+      <div class="note">Click available agents to explore. Coming soon agents will show reservation option.</div>
+      <div class="agents-grid" id="agents-grid-dynamic">
+        <p style="text-align: center; color: #9ca3af;">Loading...</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Coming soon. Stay tuned!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const API_BASE = '/v1/agents';
+    const queryInput = document.getElementById('query-input');
+    const queryBtn = document.getElementById('query-btn');
+    const viewHistoryBtn = document.getElementById('view-history-btn');
+    const viewTrustBtn = document.getElementById('view-trust-btn');
+    const helpBtn = document.getElementById('help-btn');
+    const confirmDialog = document.getElementById('confirm-dialog');
+    const confirmMessage = document.getElementById('confirm-message');
+    const resultContainer = document.getElementById('result-container');
+    const resultContent = document.getElementById('result-content');
+    const statusBadge = document.getElementById('status-badge');
+    const resultActions = document.getElementById('result-actions');
+    const retryBtn = document.getElementById('retry-btn');
+    const copyResultBtn = document.getElementById('copy-result-btn');
+    const authNote = document.getElementById('auth-note');
+    const btnConfirm = document.getElementById('btn-confirm');
+    const btnCancel = document.getElementById('btn-cancel');
+    const toast = document.getElementById('toast');
+    const metricsCard = document.getElementById('metrics-card');
+    const metricTotal = document.getElementById('metric-total');
+    const metricSuccess = document.getElementById('metric-success');
+    const metricDuration = document.getElementById('metric-duration');
+    const metricTools = document.getElementById('metric-tools');
+    const historySection = document.getElementById('history-section');
+    const toggleHistoryBtn = document.getElementById('toggle-history-btn');
+    const sessionSelector = document.getElementById('session-selector');
+    const historyList = document.getElementById('history-list');
+    const prevPageBtn = document.getElementById('prev-page-btn');
+    const nextPageBtn = document.getElementById('next-page-btn');
+    const pageInfo = document.getElementById('page-info');
+    const trustSection = document.getElementById('trust-section');
+    const toggleTrustBtn = document.getElementById('toggle-trust-btn');
+    const trustList = document.getElementById('trust-list');
+    const examplesContainer = document.getElementById('examples-container');
+    const examplesDetails = document.getElementById('examples-details');
+
+    let currentRunId = null;
+    let authToken = '';
+    let toastTimer = null;
+    let lastQuery = '';
+    let currentPage = 0;
+    let currentSessionId = '';
+    const PAGE_SIZE = 10;
+    let currentAutoApproved = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('active');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('active'), 2200);
+    }
+
+    async function loadExamples() {
+      if (!examplesContainer) return;
+      try {
+        const res = await fetch('/static/examples.json');
+        const data = await res.json();
+        examplesContainer.innerHTML = '';
+        (data.examples || []).forEach((group) => {
+          const wrapper = document.createElement('div');
+          const title = document.createElement('h4');
+          title.style.margin = '0 0 8px';
+          title.style.color = 'var(--ultra-primary)';
+          title.style.fontSize = '14px';
+          title.textContent = `${group.icon || ''} ${group.category || ''}`.trim();
+          wrapper.appendChild(title);
+          (group.queries || []).forEach((query) => {
+            const item = document.createElement('div');
+            item.className = 'examples-item';
+            item.textContent = `"${query}"`;
+            item.addEventListener('click', () => {
+              queryInput.value = query;
+              if (examplesDetails) examplesDetails.open = false;
+              queryInput.focus();
+            });
+            wrapper.appendChild(item);
+          });
+          examplesContainer.appendChild(wrapper);
+        });
+      } catch (err) {
+        examplesContainer.innerHTML = `<p style="color: #ef4444;">Failed to load: ${err.message}</p>`;
+      }
+    }
+
+    function setLockedState(isLocked) {
+      queryBtn.disabled = isLocked;
+      viewHistoryBtn.disabled = isLocked;
+      viewTrustBtn.disabled = isLocked;
+      if (metricsCard) metricsCard.style.display = isLocked ? 'none' : 'block';
+      if (historySection && isLocked) historySection.style.display = 'none';
+      if (trustSection && isLocked) trustSection.style.display = 'none';
+      authNote.textContent = isLocked ? 'Please sign in to use Super-Agent Intelligence.' : 'Ready.';
+    }
+
+    async function initAuth() {
+      try {
+        const resp = await fetch('/v1/invites/config');
+        const data = await resp.json();
+        if (!data.supabase_url || !data.supabase_anon_key) {
+          setLockedState(true);
+          return;
+        }
+        const client = window.supabase.createClient(data.supabase_url, data.supabase_anon_key);
+        const { data: sessionData } = await client.auth.getSession();
+        authToken = sessionData?.session?.access_token || '';
+        setLockedState(!authToken);
+        if (authToken) loadMetrics();
+      } catch (err) {
+        setLockedState(true);
+      }
+    }
+
+    function buildAuthHeaders() {
+      return authToken ? { Authorization: `Bearer ${authToken}` } : {};
+    }
+
+    function showResult(content, ok) {
+      resultContainer.classList.add('active');
+      statusBadge.textContent = ok ? 'Completed' : 'Failed';
+      statusBadge.className = `status-badge ${ok ? 'status-completed' : 'status-failed'}`;
+      const prefix = currentAutoApproved ? 'Auto-executed (trusted tool)\n\n' : '';
+      resultContent.textContent = `${prefix}${content || 'No result'}`;
+      if (resultActions) resultActions.style.display = 'block';
+    }
+
+    async function sendQuery() {
+      const query = queryInput.value.trim();
+      if (!query) {
+        showResult('Please enter a query', false);
+        return;
+      }
+      currentAutoApproved = false;
+      lastQuery = query;
+      queryBtn.disabled = true;
+      queryBtn.textContent = 'Processing...';
+      confirmDialog.classList.remove('active');
+      resultContainer.classList.remove('active');
+      if (resultActions) resultActions.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_BASE}/query`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...buildAuthHeaders() },
+          body: JSON.stringify({ query, session_id: Date.now().toString() })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showResult(`${data.detail || 'Request failed'}`, false);
+        } else if (data.auto_approved) {
+          currentAutoApproved = true;
+          showResult(data.result, true);
+        } else if (data.requires_confirmation) {
+          currentRunId = data.run_id;
+          confirmMessage.textContent = data.confirmation_message || 'Please confirm execution';
+          confirmDialog.classList.add('active');
+        } else if (data.success) {
+          showResult(data.result, true);
+        } else {
+          showResult(data.error || 'Execution failed', false);
+        }
+      } catch (err) {
+        showResult(`${err.message}`, false);
+      }
+      queryBtn.disabled = false;
+      queryBtn.textContent = 'Send Query';
+    }
+
+    async function confirmExecution(confirmed) {
+      confirmDialog.classList.remove('active');
+      if (!confirmed) {
+        showResult('Execution cancelled', false);
+        return;
+      }
+      showResult('Executing tools...', true);
+      try {
+        const res = await fetch(`${API_BASE}/confirm`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...buildAuthHeaders() },
+          body: JSON.stringify({ run_id: currentRunId, confirmed: true })
+        });
+        const data = await res.json();
+        if (!res.ok) showResult(`${data.detail || 'Execution failed'}`, false);
+        else if (data.success) showResult(data.result, true);
+        else showResult(data.error || 'Execution failed', false);
+      } catch (err) {
+        showResult(`${err.message}`, false);
+      }
+    }
+
+    async function loadMetrics() {
+      if (!authToken) return;
+      try {
+        const res = await fetch(`${API_BASE}/metrics`, { headers: buildAuthHeaders() });
+        const data = await res.json();
+        if (!data.success || !data.metrics) return;
+        const m = data.metrics;
+        metricTotal.textContent = m.total_queries ?? 0;
+        metricSuccess.textContent = `${((m.success_rate || 0) * 100).toFixed(1)}%`;
+        metricDuration.textContent = `${(m.avg_duration || 0).toFixed(2)}s`;
+        if (m.tool_usage) {
+          const topTools = Object.entries(m.tool_usage)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 3)
+            .map(([tool, count]) => `${tool}(${count})`)
+            .join(', ');
+          metricTools.textContent = topTools || 'No data';
+        }
+      } catch (err) {}
+    }
+
+    function toggleSection(section, btn, showText, hideText) {
+      const isHidden = section.style.display === 'none';
+      section.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? hideText : showText;
+      if (isHidden && section === historySection) loadHistory();
+      if (isHidden && section === trustSection) loadTrustList();
+    }
+
+    async function loadHistory() {
+      if (!authToken) return;
+      historyList.innerHTML = '<p style="color: #9ca3af; text-align: center;">Loading...</p>';
+      try {
+        const params = new URLSearchParams({
+          limit: PAGE_SIZE.toString(),
+          offset: (currentPage * PAGE_SIZE).toString(),
+        });
+        if (currentSessionId) params.append('session_id', currentSessionId);
+        const res = await fetch(`${API_BASE}/history?${params.toString()}`, { headers: buildAuthHeaders() });
+        const data = await res.json();
+        const items = data.data || [];
+        if (!items.length) {
+          historyList.innerHTML = '<p style="color: #9ca3af; text-align: center;">No history</p>';
+        } else {
+          historyList.innerHTML = items.map(item => `
+            <div class="history-item">
+              <div class="history-meta">${new Date(item.created_at).toLocaleString()} ${item.status}</div>
+              <div class="history-query">${item.query}</div>
+              <div class="history-result">${(item.result || '').slice(0, 200)}...</div>
+            </div>
+          `).join('');
+        }
+        pageInfo.textContent = `Page ${currentPage + 1}`;
+        prevPageBtn.disabled = currentPage === 0;
+        nextPageBtn.disabled = items.length < PAGE_SIZE;
+      } catch (err) {
+        historyList.innerHTML = '<p style="color: #ef4444; text-align: center;">Failed to load</p>';
+      }
+    }
+
+    async function loadTrustList() {
+      if (!authToken) return;
+      trustList.innerHTML = '<p style="color: #9ca3af; text-align: center;">Loading...</p>';
+      try {
+        const res = await fetch(`${API_BASE}/trust`, { headers: buildAuthHeaders() });
+        const data = await res.json();
+        const items = data.trust_list || [];
+        if (!items.length) {
+          trustList.innerHTML = '<p style="color: #9ca3af; text-align: center;">No trusted tools yet</p>';
+        } else {
+          trustList.innerHTML = items.map(item => `
+            <div class="history-item">
+              <div class="history-query">${item.tool_name}</div>
+              <div class="history-meta">Confirmed ${item.confirm_count} times Last: ${new Date(item.last_confirmed).toLocaleDateString()}</div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        trustList.innerHTML = '<p style="color: #ef4444; text-align: center;">Failed to load</p>';
+      }
+    }
+
+    const AGENTS = [
+      { id: 'literature', icon: '', title: 'L-Search', subtitle: 'Literature Discovery', desc: 'Multi-database hybrid search with AI synthesis', status: 'live', href: '/static/literature.html' },
+      { id: 'patents', icon: '', title: 'P-Search', subtitle: 'Patent Analysis', desc: 'Patent search, similarity analysis, and claim summarization', status: 'live', href: '/static/patents.html' },
+      { id: 'roadmap', icon: '', title: 'TechPath', subtitle: 'Technology Roadmap', desc: 'Generate phased technology roadmaps from concepts', status: 'live', href: '/static/roadmap.html' },
+      { id: 'jobs', icon: '', title: 'AJob', subtitle: 'Academic Jobs', desc: 'Global academic position aggregation and matching', status: 'live', href: '/static/jobs.html' },
+      { id: 'pkg', icon: '', title: 'P-KG', subtitle: 'Knowledge Base', desc: 'Professional knowledge graph and Q&A', status: 'soon', href: null },
+      { id: 'wechat', icon: '', title: 'Social', subtitle: 'Network Agent', desc: 'Intelligent social content and network analysis', status: 'soon', href: null },
+      { id: 'apply', icon: '', title: 'Apply', subtitle: 'Application Assistant', desc: 'Academic application document generation', status: 'soon', href: null },
+    ];
+
+    function renderAgents() {
+      const grid = document.getElementById('agents-grid-dynamic');
+      grid.innerHTML = AGENTS.map(agent => {
+        const isLive = agent.status === 'live';
+        return `
+          <div class="agent-card ${isLive ? '' : 'disabled'}" data-id="${agent.id}" ${isLive ? `onclick="location.href='${agent.href}'"` : ''}>
+            <div class="agent-head">
+              <span class="agent-icon">${agent.icon}</span>
+              <span class="agent-status ${isLive ? 'status-live' : 'status-soon'}">${isLive ? 'LIVE' : 'SOON'}</span>
+            </div>
+            <h3 class="agent-title">${agent.title}</h3>
+            <p class="agent-subtitle">${agent.subtitle}</p>
+            <p class="agent-desc">${agent.desc}</p>
+            <div class="agent-footer">${isLive ? 'Click to Explore' : 'Coming Soon'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    queryBtn.addEventListener('click', sendQuery);
+    btnConfirm.addEventListener('click', () => confirmExecution(true));
+    btnCancel.addEventListener('click', () => confirmExecution(false));
+    viewHistoryBtn.addEventListener('click', () => toggleSection(historySection, toggleHistoryBtn, 'View History', 'Hide'));
+    viewTrustBtn.addEventListener('click', () => toggleSection(trustSection, toggleTrustBtn, 'Trust Management', 'Hide'));
+    toggleHistoryBtn.addEventListener('click', () => toggleSection(historySection, toggleHistoryBtn, 'View History', 'Hide'));
+    toggleTrustBtn.addEventListener('click', () => toggleSection(trustSection, toggleTrustBtn, 'Trust Management', 'Hide'));
+    prevPageBtn.addEventListener('click', () => { if (currentPage > 0) { currentPage--; loadHistory(); } });
+    nextPageBtn.addEventListener('click', () => { currentPage++; loadHistory(); });
+    retryBtn.addEventListener('click', () => { if (lastQuery) { queryInput.value = lastQuery; sendQuery(); } });
+    copyResultBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(resultContent.textContent);
+      showToast('Copied to clipboard');
+    });
+    helpBtn.addEventListener('click', () => showToast('Guide: Enter your query and click Send. The AI will select appropriate tools.'));
+
+    initAuth();
+    loadExamples();
+    renderAgents();
+  </script>
+</body>
+</html>

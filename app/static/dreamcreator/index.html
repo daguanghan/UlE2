@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UltraEvolve DreamCreator Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="modulepreload" href="vendor/three/three.module.js" />
+  <link rel="modulepreload" href="vendor/three/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="vendor/three/examples/jsm/controls/DragControls.js" />
+  <link rel="modulepreload" href="js/ForceLayout.js" />
+  <link rel="modulepreload" href="js/DragController.js" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/dreamcreator/vendor/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">UltraEvolve</span>
+        <span class="brand-name">DreamCreator Hub</span>
+        <span class="brand-tag">Idea intelligence network</span>
+      </div>
+      <div class="status">
+        <div class="status-item">
+          <span class="status-label">Active Nodes</span>
+          <span id="stat-nodes" class="status-value">0</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Connections</span>
+          <span id="stat-edges" class="status-value">0</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">FPS</span>
+          <span id="fps-meter" class="status-value">--</span>
+        </div>
+      </div>
+      <div class="session">
+        <input id="session-token" type="password" placeholder="Paste Supabase JWT" />
+        <button id="session-save" class="btn-outline">Save Session</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="scene-container" class="scene"></div>
+      <canvas id="mobile-canvas" class="mobile-canvas" aria-hidden="true"></canvas>
+
+      <div id="label-layer" class="label-layer"></div>
+
+      <div class="hud">
+        <section class="panel legend">
+          <h3>Node Signals</h3>
+          <div class="legend-row"><span class="legend-dot blue"></span>Academic &amp; research</div>
+          <div class="legend-row"><span class="legend-dot green"></span>Engineering &amp; product</div>
+          <div class="legend-row"><span class="legend-dot purple"></span>Interdisciplinary</div>
+          <div class="legend-row"><span class="legend-dot orange"></span>Society &amp; policy</div>
+        </section>
+
+        <section class="panel info-panel" id="info-panel" aria-live="polite">
+          <div class="info-header">
+            <div>
+              <h2 id="info-title">Select a node</h2>
+              <p id="info-author">Publisher: @unknown</p>
+            </div>
+            <button id="info-close" class="btn-ghost">Close</button>
+          </div>
+          <div class="info-body">
+            <p id="info-description">Explore the network to reveal detailed idea cards.</p>
+            <div class="info-grid">
+              <div>
+                <span class="info-label">Category</span>
+                <span id="info-category" class="info-value">--</span>
+              </div>
+              <div>
+                <span class="info-label">Score</span>
+                <span id="info-score" class="info-value">--</span>
+              </div>
+              <div>
+                <span class="info-label">Tags</span>
+                <span id="info-tags" class="info-value">--</span>
+              </div>
+              <div>
+                <span class="info-label">Created</span>
+                <span id="info-created" class="info-value">--</span>
+              </div>
+            </div>
+            <div class="score-strip">
+              <div class="score-item">
+                <span>Innovation</span>
+                <span id="score-innovation">--</span>
+              </div>
+              <div class="score-item">
+                <span>Feasibility</span>
+                <span id="score-feasibility">--</span>
+              </div>
+              <div class="score-item">
+                <span>Impact</span>
+                <span id="score-impact">--</span>
+              </div>
+              <div class="score-item">
+                <span>Relevance</span>
+                <span id="score-relevance">--</span>
+              </div>
+              <div class="score-item">
+                <span>Foresight</span>
+                <span id="score-foresight">--</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel quick-panel">
+          <h3>Active Filters</h3>
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="blue">Academic</button>
+            <button class="chip" data-filter="green">Engineering</button>
+            <button class="chip" data-filter="purple">Interdisciplinary</button>
+            <button class="chip" data-filter="orange">Society</button>
+          </div>
+          <div class="panel-note">
+            Drag nodes to explore clusters. Scroll to zoom, right-drag to pan.
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <button id="add-idea-btn" class="floating-button" aria-label="Submit idea">+</button>
+
+    <div id="idea-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Submit a breakthrough idea</h2>
+          <button id="modal-close" class="btn-ghost">Close</button>
+        </div>
+        <form id="idea-form" class="modal-form">
+          <label>
+            Idea Title
+            <input type="text" name="title" maxlength="50" required />
+          </label>
+          <label>
+            Detailed Description
+            <textarea name="description" maxlength="500" rows="6" required></textarea>
+          </label>
+          <label>
+            Category
+            <select name="category" required>
+              <option value="AI">AI</option>
+              <option value="Quantum">Quantum Computing</option>
+              <option value="Biotech">Biotech</option>
+              <option value="Materials">New Materials</option>
+              <option value="Energy">Energy</option>
+              <option value="Space">Space</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Tags (max 5, comma separated)
+            <input type="text" name="tags" placeholder="neural mesh, lattice compute" />
+          </label>
+          <button type="submit" class="btn-primary">Send to AI review</button>
+        </form>
+        <div id="ai-loading" class="ai-loading hidden">
+          <div class="pulse"></div>
+          <p>AI review in progress...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script src="/static/assets/i18n.js?v=20260228-3"></script>
+</body>
+</html>

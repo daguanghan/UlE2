@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UltraEvolve | Request Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #5f6b7b;
+      --accent: #1f7a6c;
+      --stroke: #e5e7eb;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --font-display: "Space Grotesk", "Inter", sans-serif;
+      --font-body: "Inter", "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .container {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 8px;
+    }
+    label { font-size: 14px; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-family: var(--font-body);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Request an Invite</h1>
+    <div class="card">
+      <label>Email</label>
+      <input id="invite-email" type="email" placeholder="name@example.com" />
+      <label>Name</label>
+      <input id="invite-name" type="text" placeholder="Your name" />
+      <label>Organization</label>
+      <input id="invite-org" type="text" placeholder="University or company" />
+      <label>Intended Use</label>
+      <textarea id="invite-note" placeholder="Briefly describe your use case and requirements"></textarea>
+      <button class="btn" id="invite-submit">Submit Request</button>
+      <div class="note" id="invite-status">Your request will be reviewed by administrators.</div>
+    </div>
+  </main>
+
+  <script>
+    const emailInput = document.getElementById("invite-email");
+    const nameInput = document.getElementById("invite-name");
+    const orgInput = document.getElementById("invite-org");
+    const noteInput = document.getElementById("invite-note");
+    const statusEl = document.getElementById("invite-status");
+    const submitBtn = document.getElementById("invite-submit");
+
+    submitBtn.addEventListener("click", async () => {
+      const payload = {
+        email: emailInput.value.trim(),
+        name: nameInput.value.trim(),
+        organization: orgInput.value.trim(),
+        note: noteInput.value.trim(),
+      };
+      if (!payload.email) {
+        statusEl.textContent = "Please enter your email.";
+        return;
+      }
+      submitBtn.disabled = true;
+      statusEl.textContent = "Submitting...";
+      try {
+        const resp = await fetch("/v1/invites/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          statusEl.textContent = data.detail || "Submission failed. Please try again later.";
+        } else {
+          const emailSent = data?.result?.email_sent;
+          statusEl.textContent = emailSent ? "Submitted and notification sent to administrators." : "Submitted successfully. Awaiting administrator review.";
+        }
+      } catch (err) {
+        statusEl.textContent = "Network error. Please try again later.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

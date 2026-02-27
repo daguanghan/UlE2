@@ -1,0 +1,58 @@
+{
+  "examples": [
+    {
+      "category": "Literature Search",
+      "icon": "",
+      "queries": [
+        "Find latest papers on AI chip design",
+        "Search for quantum computing surveys published in 2024",
+        "Find the original Transformer architecture paper"
+      ]
+    },
+    {
+      "category": "Job Search",
+      "icon": "",
+      "queries": [
+        "Find computer science professor positions in the UK",
+        "Search for postdoc positions in Nordic countries",
+        "Find MIT assistant professor openings"
+      ]
+    },
+    {
+      "category": "Patent Analysis",
+      "icon": "",
+      "queries": [
+        "Analyze patent landscape for AI chips",
+        "Find core patents in autonomous driving",
+        "Search semiconductor manufacturing process patents"
+      ]
+    },
+    {
+      "category": "Technology Roadmap",
+      "icon": "",
+      "queries": [
+        "Give me a roadmap to learn machine learning",
+        "How to learn quantum computing from scratch",
+        "Career development path for semiconductor engineers"
+      ]
+    },
+    {
+      "category": "Knowledge Base Q&A",
+      "icon": "",
+      "queries": [
+        "What is UltraEvolve's multi-agent architecture?",
+        "What are the differences between LangGraph and CrewAI?",
+        "How to implement parallel execution?"
+      ]
+    },
+    {
+      "category": "Combined Tasks",
+      "icon": "",
+      "queries": [
+        "Find AI chip papers and related job positions",
+        "Analyze quantum computing patents and plan a learning roadmap",
+        "Search semiconductor literature and Nordic faculty positions"
+      ]
+    }
+  ]
+}
